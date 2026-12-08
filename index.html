@@ -50,20 +50,5 @@
     <p class="mensaje">Estamos actualizando nuestra&nbsp;página&nbsp;web.<span>Volveremos pronto.</span></p>
     <p class="datos"><b>Desarrollo empresarial y social</b>Regional · Nacional · Internacional<br><a href="https://desarrollandoelsur.com">desarrollandoelsur.com</a></p>
   </div>
-<script>
-  // Si existe la intro animada, reemplaza la imagen por el video; si no, queda el logo fijo.
-  (function(){
-    var esc = document.querySelector('.escena'), img = esc.querySelector('img');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    fetch('logo-intro.mp4', {method:'HEAD'}).then(function(r){
-      if (!r.ok) return;
-      var v = document.createElement('video');
-      v.src = 'logo-intro.mp4'; v.poster = 'logo-hero.jpg';
-      v.muted = true; v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline','');
-      v.addEventListener('playing', function(){ img.remove(); }, {once:true});
-      esc.appendChild(v); v.play().catch(function(){ v.remove(); });
-    }).catch(function(){});
-  })();
-</script>
 </body>
 </html>
